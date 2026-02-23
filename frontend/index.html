@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>黑白棋</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- 登录/注册页面 -->
+    <div id="auth-page" class="page">
+      <h1>黑白棋</h1>
+      <div class="auth-container">
+        <div class="tabs">
+          <button class="tab active" data-tab="login">登录</button>
+          <button class="tab" data-tab="register">注册</button>
+        </div>
+        <form id="login-form" class="auth-form">
+          <input type="text" id="login-username" placeholder="用户名" required>
+          <input type="password" id="login-password" placeholder="密码" required>
+          <button type="submit">登录</button>
+        </form>
+        <form id="register-form" class="auth-form hidden">
+          <input type="text" id="reg-username" placeholder="用户名 (2-20字符)" required>
+          <input type="password" id="reg-password" placeholder="密码 (至少4字符)" required>
+          <button type="submit">注册</button>
+        </form>
+        <p id="auth-error" class="error hidden"></p>
+      </div>
+    </div>
+
+    <!-- 游戏页面 -->
+    <div id="game-page" class="page hidden">
+      <header>
+        <span id="username-display"></span>
+        <button id="logout-btn">退出</button>
+      </header>
+      <div class="game-container">
+        <div class="game-info">
+          <div class="score">
+            <span class="black">黑: <b id="black-score">2</b></span>
+            <span class="white">白: <b id="white-score">2</b></span>
+          </div>
+          <div id="current-turn">黑棋回合</div>
+        </div>
+        <div id="board"></div>
+        <div class="controls">
+          <div class="mode-select">
+            <label>模式:</label>
+            <select id="game-mode">
+              <option value="pvp">双人对战</option>
+              <option value="ai-easy">人机-简单</option>
+              <option value="ai-medium">人机-中等</option>
+              <option value="ai-hard">人机-困难</option>
+            </select>
+          </div>
+          <button id="undo-btn">撤销</button>
+          <button id="new-game-btn">新游戏</button>
+          <button id="save-btn">保存</button>
+          <button id="load-btn">读取</button>
+        </div>
+      </div>
+      <!-- 存档列表弹窗 -->
+      <div id="save-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3>存档列表</h3>
+          <div id="save-list"></div>
+          <button id="close-modal">关闭</button>
+        </div>
+      </div>
+      <!-- 保存对话框 -->
+      <div id="save-dialog" class="modal hidden">
+        <div class="modal-content">
+          <h3>保存游戏</h3>
+          <input type="text" id="save-name" placeholder="输入存档名称">
+          <div class="modal-buttons">
+            <button id="confirm-save">保存</button>
+            <button id="cancel-save">取消</button>
+          </div>
+        </div>
+      </div>
+      <!-- 游戏结束弹窗 -->
+      <div id="game-over-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3 id="game-result"></h3>
+          <button id="play-again">再来一局</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
